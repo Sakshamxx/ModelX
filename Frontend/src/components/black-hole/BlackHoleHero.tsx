@@ -13,7 +13,9 @@ interface BlackHoleHeroProps {
 export function BlackHoleHero({ className = '', style, onError }: BlackHoleHeroProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const onErrorRef = useRef(onError);
-  onErrorRef.current = onError;
+  useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
   const [isReady, setIsReady] = useState(false);
 
   useEffect(() => {

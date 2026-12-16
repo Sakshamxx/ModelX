@@ -11,7 +11,7 @@ export default function AuthPage() {
   if (ready && session) return <Navigate to="/predict" replace />;
 
   return (
-    <div className="relative h-full min-h-screen w-full overflow-hidden bg-void">
+    <main id="main-content" className="relative flex min-h-screen w-full items-center justify-center overflow-hidden bg-void px-4 pb-10 pt-24">
       {!webgpuFailed ? (
         <AeroShards
           shardColor="#896ABD"
@@ -32,9 +32,9 @@ export default function AuthPage() {
         <div className="auth-fallback" aria-hidden />
       )}
 
-      <div className="absolute inset-0 flex items-center justify-center p-4">
+      <div className="relative z-10 flex w-full justify-center">
         <AuthCard />
       </div>
-    </div>
+    </main>
   );
 }

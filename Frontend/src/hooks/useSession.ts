@@ -4,13 +4,10 @@ import { supabase, supabaseConfigured } from '../lib/supabase';
 
 export function useSession() {
   const [session, setSession] = useState<Session | null>(null);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState(() => !supabaseConfigured);
 
   useEffect(() => {
-    if (!supabaseConfigured) {
-      setReady(true);
-      return;
-    }
+    if (!supabaseConfigured) return;
     const client = supabase();
     void client.auth.getSession().then(({ data }) => {
       setSession(data.session);
