@@ -5,7 +5,7 @@ import { Logo } from '../Logo';
 import { OceanCanvas } from '../ocean/OceanCanvas';
 
 const EXPLORE = [
-  { to: '/', label: 'Home' },
+  { to: '/', label: 'Overview' },
   { to: '/predict', label: 'Predict and Analyze' },
   { to: '/assistant', label: 'AI Assistant' },
   { to: '/history', label: 'Past Predictions' },
@@ -44,35 +44,36 @@ function OrbitVisual() {
 
 export function Footer() {
   const [webgpuFailed, setWebgpuFailed] = useState(false);
+
   return (
-    <footer className="relative overflow-hidden bg-black">
+    <footer className="relative overflow-hidden bg-void">
       <div className="absolute inset-0">
         {!webgpuFailed ? (
           <OceanCanvas onError={() => setWebgpuFailed(true)} />
         ) : (
           <div className="auth-fallback" aria-hidden />
         )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/50" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black to-transparent" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void/25 via-transparent to-void/70" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-void to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 pt-24">
-        <div className="grid overflow-hidden rounded-[28px] bg-white shadow-[0_20px_60px_-24px_rgba(0,0,0,0.6)] md:grid-cols-2">
-          <div className="flex flex-col justify-center p-8 md:p-12">
-            <p className="text-[11px] font-medium uppercase tracking-[0.3em] text-gray-400">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-14 pt-20 sm:px-6 sm:pt-24">
+        <div className="grid overflow-hidden rounded-[28px] border border-white/20 bg-white shadow-[0_24px_70px_-24px_rgba(0,0,0,0.7)] md:grid-cols-2">
+          <div className="flex flex-col justify-center p-7 sm:p-10 md:p-12">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-gray-500">
               Live predictions
             </p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-gray-900 md:text-4xl">
-              Predict any model's price
+            <h2 className="mt-3 text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl md:text-4xl">
+              Predict any model&apos;s price
             </h2>
-            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-gray-500">
-              Enter context, capabilities, and provider — get the price tier and cost estimate trained
-              on 4,400 real listings.
+            <p className="mt-3 max-w-md text-[15px] leading-relaxed text-gray-600">
+              Enter context window, capabilities, and provider — get the predicted price tier and output token cost
+              trained on 4,400+ real listings.
             </p>
             <div className="mt-7">
               <Link
                 to="/predict"
-                className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-gray-700"
+                className="inline-flex items-center gap-2 rounded-full bg-gray-900 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2"
               >
                 Start predicting
                 <ArrowUpRight size={16} />
@@ -84,20 +85,23 @@ export function Footer() {
 
         <div className="grid gap-10 px-2 pb-4 pt-14 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <p className="flex items-center gap-2.5 text-lg font-semibold text-white/85">
+            <p className="flex items-center gap-2.5 text-lg font-semibold text-white/90">
               <Logo size={32} />
               ModelX
             </p>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/40">
-              Choose the best model possible. Live pricing across thousands of AI models.
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-white/55">
+              Choose the best model possible. Live pricing intelligence across thousands of AI models.
             </p>
           </div>
           <div>
-            <p className="text-sm font-semibold text-white/70">Explore</p>
-            <ul className="mt-4 space-y-3">
+            <p className="text-sm font-semibold text-white/80">Explore</p>
+            <ul className="mt-4 space-y-2.5">
               {EXPLORE.map((l) => (
                 <li key={l.to}>
-                  <Link to={l.to} className="text-sm text-white/40 transition-colors hover:text-white/80">
+                  <Link
+                    to={l.to}
+                    className="mx-focus inline-block rounded text-sm text-white/55 transition-colors hover:text-white"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -105,14 +109,14 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <p className="text-sm font-semibold text-white/70">Project</p>
-            <ul className="mt-4 space-y-3">
+            <p className="text-sm font-semibold text-white/80">Project</p>
+            <ul className="mt-4 space-y-2.5">
               <li>
                 <a
-                  href="https://github.com/Sakshamxx/AI_Model_Analysis_Prediction"
+                  href="https://github.com/Sakshamxx/ModelX"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-white/40 transition-colors hover:text-white/80"
+                  className="mx-focus inline-flex items-center gap-1.5 rounded text-sm text-white/55 transition-colors hover:text-white"
                 >
                   GitHub Repository
                   <ArrowUpRight size={14} />
@@ -123,7 +127,7 @@ export function Footer() {
                   href="https://github.com/Sakshamxx"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm text-white/40 transition-colors hover:text-white/80"
+                  className="mx-focus inline-flex items-center gap-1.5 rounded text-sm text-white/55 transition-colors hover:text-white"
                 >
                   Developed by Saksham
                   <ArrowUpRight size={14} />
@@ -133,7 +137,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-2 border-t border-white/10 px-2 pb-2 pt-6 text-[13px] text-white/30 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-2 border-t border-white/10 px-2 pb-2 pt-6 text-[13px] text-white/45 sm:flex-row sm:items-center">
           <p>© 2026 ModelX · All rights reserved</p>
           <p>
             Developed by{' '}
@@ -141,7 +145,7 @@ export function Footer() {
               href="https://github.com/Sakshamxx"
               target="_blank"
               rel="noreferrer"
-              className="font-medium text-white/45 underline-offset-4 hover:underline"
+              className="mx-focus rounded font-medium text-white/65 underline-offset-4 hover:text-white hover:underline"
             >
               Saksham
             </a>

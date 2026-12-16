@@ -11,7 +11,9 @@ interface OceanCanvasProps {
 export function OceanCanvas({ className = '', onError }: OceanCanvasProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const onErrorRef = useRef(onError);
-  onErrorRef.current = onError;
+  useEffect(() => {
+    onErrorRef.current = onError;
+  }, [onError]);
   const [visible, setVisible] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -26,9 +28,14 @@ export function OceanCanvas({ className = '', onError }: OceanCanvasProps) {
     return () => io.disconnect();
   }, []);
 
+  const handleError = () => {
+    setFailed(true);
+    onErrorRef.current?.(new Error('WebGPU unavailable'));
+  };
+
   return (
     <div ref={hostRef} className={`relative h-full w-full overflow-hidden bg-black ${className}`}>
-      {visible && !failed && <OceanView onError={() => setFailed(true)} />}
+      {visible && !failed && <OceanView onError={handleError} />}
     </div>
   );
 }
