@@ -21,6 +21,11 @@ body {
   overflow-x: hidden;
 }
 
+:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
 /* Static fallback when WebGPU is unavailable: same purple-on-black mood */
 .auth-fallback {
   position: absolute;
