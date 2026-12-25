@@ -181,7 +181,7 @@ def predict_tier(body: FeaturesPayload, user: dict = Depends(get_current_user)):
 def feedback_price(body: PriceFeedbackPayload, user: dict = Depends(get_current_user)):
     _load()
     _frame(body.features, _reg_cols)  # validate shape
-    ok = _log(user, "price_feedback", {
+    _, ok = _log(user, "price_feedback", {
         "features": body.features,
         "actual_price": body.actual_price,
         "predicted_price": body.predicted_price,
